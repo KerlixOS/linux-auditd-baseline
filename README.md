@@ -19,3 +19,23 @@ git clone [https://github.com/KerlixOS/linux-auditd-baseline.git](https://github
 cd linux-auditd-baseline
 chmod +x auditd-baseline.sh audit-check.sh
 sudo ./auditd-baseline.sh
+```
+
+## Verify Alerts
+
+```bash
+# Check active kernel rules
+sudo auditctl -l
+
+# Run built-in triage script (today | recent | week)
+sudo ./audit-check.sh today
+
+# Query individual keys directly
+sudo ausearch -k identity -i
+sudo ausearch -k sudo_changes -i
+sudo ausearch -k ssh_config -i
+```
+
+## Production Lock (`-e 2`)
+
+Once rules are validated on your host, uncomment `-e 2` at the bottom of `99-kerlix-audit.rules` and run `sudo augenrules --load`. Rules become immutable until the next reboot.
