@@ -1,0 +1,22 @@
+# Kerlix SEC_OPS_LAB — Linux Auditd Baseline
+# Reset existing rules & increase kernel buffer
+-D
+-b 8192
+-f 1
+
+# 1. Identity Files
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/gshadow -p wa -k identity
+
+# 2. Privilege Escalation
+-w /etc/sudoers -p wa -k sudo_changes
+-w /etc/sudoers.d/ -p wa -k sudo_changes
+
+# 3. SSH Config
+-w /etc/ssh/sshd_config -p wa -k ssh_config
+-w /etc/ssh/sshd_config.d/ -p wa -k ssh_config
+
+# 4. Immutable Lock (uncomment after testing — requires reboot to change rules)
+# -e 2
